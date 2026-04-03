@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden City Studio - Barbería Premium</title>
+    <meta name="description"
+        content="Barbería moderna enfocada en estilo, precisión y experiencia premium. Cortes modernos, fades y tratamientos en un ambiente exclusivo.">
+    <!-- Fonts: Outfit for futuristic luxury titles, Montserrat for premium body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-black: #050505;
+            --color-dark-grey: #0a0a0a;
+            --color-light-grey: #141414;
+            --color-gold: #d4af37;
+            --color-gold-hover: #ffdf73;
+            --color-gold-glow: rgba(212, 175, 55, 0.5);
+            --color-text: #e0e0e0;
+            --color-text-muted: #999999;
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-black);
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-title);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        h2 span,
+        h1 span {
+            color: var(--color-gold);
+            font-weight: 800;
+            font-style: normal;
+            text-shadow: 0 0 15px var(--color-gold-glow);
+        }
+
+        p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .gold-border-top {
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .bg-darker {
+            background-color: var(--color-black);
+        }
+
+        .bg-lighter {
+            background-color: var(--color-dark-grey);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 34px;
+            font-family: var(--font-title);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: var(--transition);
+            border-radius: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: #050505;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--color-gold-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 25px var(--color-gold-glow);
+        }
+
+        .btn-outline {
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-gold);
+            color: #050505;
+            box-shadow: 0 0 20px var(--color-gold-glow);
+        }
+
+        /* --- ANIMATIONS --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .zoom-in.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- 1. HEADER --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            padding: 15px 0;
+            background: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+
+        .nav-btn {
+            padding: 10px 24px;
+            font-size: 0.85rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-gold);
+            cursor: pointer;
+        }
+
+        @media(max-width: 991px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(11, 11, 11, 0.98);
+                flex-direction: column;
+                padding: 30px 0;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* --- 2. HERO --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(11, 11, 11, 1) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #ddd;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- 3. SOBRE NOSOTROS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--color-gold);
+            z-index: -1;
+        }
+
+        @media(max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image::after {
+                top: 10px;
+                left: -10px;
+            }
+        }
+
+        /* --- 4. CORTES Y TRATAMIENTOS --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--color-dark-grey);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: var(--transition);
+            overflow: hidden;
+            border-radius: 6px;
+            position: relative;
+            background-image: linear-gradient(135deg, rgba(212, 175, 55, 0.03) 0%, transparent 100%);
+        }
+
+        .card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--color-gold-glow);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.08);
+        }
+
+        .card-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-body h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* --- 5. RESULTADOS (PREMIUM GALLERY) --- */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .result-item {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .result-item:hover {
+            box-shadow: 0 15px 40px var(--color-gold-glow);
+            transform: translateY(-5px);
+        }
+
+        .result-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.8s ease;
+        }
+
+        .result-item::before {
+            content: "\f16d";
+            /* Instagram Icon */
+            font-family: "Font Awesome 6 Brands";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 11, 11, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--color-gold);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .result-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .result-item:hover::before {
+            opacity: 1;
+        }
+
+        @media(max-width: 991px) {
+            .results-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* --- 6. PRODUCTOS --- */
+        .product-card {
+            background: var(--color-dark-grey);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            border-radius: 6px;
+        }
+
+        .product-card:hover {
+            border-color: var(--color-gold);
+            box-shadow: 0 10px 30px var(--color-gold-glow);
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: var(--font-body);
+            text-transform: uppercase;
+        }
+
+        .product-card .btn-outline {
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        /* --- 7. SERVICIOS Y PRECIOS --- */
+        .prices-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .price-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .price-highlight {
+            border: 1px solid var(--color-gold);
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1), 0 0 15px var(--color-gold-glow);
+        }
+
+        .price-highlight::after {
+            content: "⭐️ MÁS SOLICITADO";
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--color-gold);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .price-info h4 {
+            font-size: 1.2rem;
+            font-family: var(--font-body);
+            margin-bottom: 5px;
+        }
+
+        .price-info p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .price-value {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+
+        /* --- 8. POR QUÉ ELEGIRNOS --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--color-gold);
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: var(--transition);
+        }
+
+        .feature:hover .feature-icon {
+            background: var(--color-gold);
+            color: #050505;
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px var(--color-gold-glow);
+        }
+
+        /* --- 9. TESTIMONIOS --- */
+        .testimonials {
+            background: var(--color-dark-grey);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .test-card {
+            background: rgba(10, 10, 10, 0.8);
+            padding: 40px;
+            border-radius: 6px;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .test-card:hover {
+            box-shadow: 0 0 20px var(--color-gold-glow);
+        }
+
+        .test-card::before {
+            content: "\f10d";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: rgba(212, 175, 55, 0.1);
+        }
+
+        .test-stars {
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .test-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .test-author {
+            font-family: var(--font-title);
+            color: var(--color-gold);
+            font-size: 1.1rem;
+        }
+
+        /* --- 10 & 11. UBICACIÓN Y CONTACTO --- */
+        .contact-section {
+            padding-bottom: 0;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            /* Map and Form side by side without gap */
+            background: var(--color-dark-grey);
+            margin-top: 50px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            border: none;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+            /* Dark theme map */
+        }
+
+        .contact-form-area {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-details {
+            margin-bottom: 40px;
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--color-gold);
+            width: 40px;
+        }
+
+        .contact-item span {
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media(max-width: 991px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-area {
+                padding: 40px 20px;
+            }
+
+            .map-container iframe {
+                height: 400px;
+                min-height: 400px;
+            }
+        }
+
+        /* --- 12. FOOTER --- */
+        .footer {
+            background: #050505;
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .footer-socials a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+
+        .footer-socials a:hover {
+            background: var(--color-gold);
+            color: #000;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* --- WHATSAPP FLOATING BUTTON --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .wa-float:hover {
+            background-color: #1ebe57;
+            transform: scale(1.1);
+            color: #fff;
+        }
+
+        .wa-float::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            z-index: -1;
+            animation: pulse-wa 2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HEADER -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">Golden City</a>
+            <nav class="nav-links" id="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#resultados">Resultados</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto" class="btn btn-gold nav-btn">Reservar <i class="fab fa-whatsapp"
+                        style="margin-left:8px;"></i></a>
+            </nav>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO -->
+    <section class="hero" id="inicio">
+        <!-- Video 3D Cinematic Premium -->
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline webkit-playsinline defaultMuted>
+            <source src="golden_city_studio_202603311353.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content fade-up">
+            <h1>Eleva tu <span>estilo</span> al siguiente nivel</h1>
+            <p>Cortes premium en tu ciudad con un acabado perfecto</p>
+            <a href="#contacto" class="btn btn-gold" style="padding: 16px 45px; font-size: 1.1rem;">Reservar ahora</a>
+        </div>
+    </section>
+
+    <!-- 3. SOBRE NOSOTROS -->
+    <section class="section-padding bg-darker" id="nosotros">
+        <div class="container about-grid">
+            <div class="about-text fade-up">
+                <h3>La Excelencia como Estándar</h3>
+                <h2 style="text-align: left; margin-bottom: 30px;">Una Experiencia <br><span>Premium</span></h2>
+                <p>En Golden City Studio no solo cortamos el cabello; creamos un estilo de vida. Llevamos años
+                    perfeccionando nuestra técnica para ofrecerte resultados que superan tus expectativas.</p>
+                <p>Sumérgete en nuestro ambiente exclusivo. Disfruta de atención personalizada, asesoramiento de imagen
+                    y un servicio donde cada detalle cuenta, diseñado por y para hombres que buscan lo mejor.</p>
+                <a href="#servicios" class="btn btn-outline" style="margin-top: 20px;">Ver Servicios</a>
+            </div>
+            <div class="about-image zoom-in">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=1000"
+                    alt="Interior Barbería Premium">
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CORTES Y TRATAMIENTOS -->
+    <section class="section-padding bg-lighter" id="servicios">
+        <div class="container">
+            <h2 class="fade-up">Nuestros <span>Servicios</span></h2>
+            <div class="cards-grid">
+                <!-- Fade -->
+                <div class="card fade-up">
+                    <div class="card-img"><img
+                            src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=800"
+                            alt="Corte Fade"></div>
+                    <div class="card-body">
+                        <h3>Corte Fade</h3>
+                        <p>Degradados impecables y definidos, adaptados a la forma de tu rostro.</p>
+                    </div>
+                </div>
+                <!-- Clásico -->
+                <div class="card fade-up" style="transition-delay: 0.1s;">
+                    <div class="card-img"><img
+                            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=800"
+                            alt="Corte Clásico"></div>
+                    <div class="card-body">
+                        <h3>Corte Clásico</h3>
+                        <p>Estilo atemporal con tijera, elegancia tradicional para el hombre de hoy.</p>
+                    </div>
+                </div>
+                <!-- Moderno -->
+                <div class="card fade-up" style="transition-delay: 0.2s;">
+                    <div class="card-img"><img
+                            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&q=80&w=800"
+                            alt="Corte Moderno"></div>
+                    <div class="card-body">
+                        <h3>Corte Moderno</h3>
+                        <p>Tendencias actuales, texturas y peinados vanguardistas.</p>
+                    </div>
+                </div>
+                <!-- Barba -->
+                <div class="card fade-up" style="transition-delay: 0.3s;">
+                    <div class="card-img"><img
+                            src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800"
+                            alt="Arreglo de Barba"></div>
+                    <div class="card-body">
+                        <h3>Arreglo de Barba</h3>
+                        <p>Ritual de toalla caliente, perfilado perfecto e hidratación profunda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. RESULTADOS (Grid Foto Instagram) -->
+    <section class="section-padding bg-darker" id="resultados">
+        <div class="container">
+            <h2 class="fade-up">Resultados que <span>hablan por sí solos</span></h2>
+            <p class="text-center fade-up" style="margin-top: -30px; margin-bottom: 50px;">Síguenos en <a href="#"
+                    style="color:var(--color-gold);">@goldencitystudio</a></p>
+            <div class="results-grid zoom-in">
+                <div class="result-item"><img
+                        src="https://i.pinimg.com/originals/c5/8b/c9/c58bc97ff25cdd85b6fa3d98a38657a9.jpg"
+                        alt="Resultado 1"></div>
+                <div class="result-item"><img
+                        src="https://th.bing.com/th/id/R.6caa8b1b02aad045a7a904ece1755172?rik=cW%2bzdpSGj4wj3A&pid=ImgRaw&r=0"
+                        alt="Resultado 2"></div>
+                <div class="result-item"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.2FmJZlt6Ngjt8z81bZfwAwHaJN?rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Resultado 3"></div>
+                <div class="result-item"><img
+                        src="https://content.clara.es/medio/2024/11/25/low-fade-cuadrado_92b3bfdc_241125135229_800x1000.webp"
+                        alt="Resultado 4"></div>
+                <div class="result-item"><img
+                        src="https://tse1.explicit.bing.net/th/id/OIP.3msB2Dyqoof_ALs2nKbbmAHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3"
+                        alt="Resultado 5"></div>
+                <div class="result-item"><img
+                        src="https://i.pinimg.com/originals/83/2d/27/832d2743cf1f6dc46209256097f22987.jpg"
+                        alt="Resultado 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PRODUCTOS -->
+    <section class="section-padding bg-lighter" id="productos">
+        <div class="container">
+            <h2 class="fade-up">Productos <span>Premium</span></h2>
+            <div class="cards-grid">
+                <!-- Polvos -->
+                <div class="product-card fade-up">
+                    <div class="product-img"><img
+                            src="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&q=80&w=400"
+                            alt="Polvos de Volumen"></div>
+                    <h4>Polvos de Volumen</h4>
+                    <p>Fijación mate y volumen instantáneo.</p>
+                    <a href="#contacto" class="btn btn-outline">Consultar</a>
+                </div>
+                <!-- Pomadas -->
+                <div class="product-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="product-img"><img
+                            src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=400"
+                            alt="Pomadas"></div>
+                    <h4>Pomadas</h4>
+                    <p>Acabado brillante y fijación duradera.</p>
+                    <a href="#contacto" class="btn btn-outline">Consultar</a>
+                </div>
+                <!-- Ceras -->
+                <div class="product-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="product-img"><img
+                            src="https://images.unsplash.com/photo-1585232004423-244e0e6904e3?auto=format&fit=crop&q=80&w=400"
+                            alt="Ceras"></div>
+                    <h4>Ceras</h4>
+                    <p>Textura y moldeado perfecto todo el día.</p>
+                    <a href="#contacto" class="btn btn-outline">Consultar</a>
+                </div>
+                <!-- Aceites -->
+                <div class="product-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="product-img"><img
+                            src="https://images.unsplash.com/photo-1610403375836-8e56b46ef8b4?auto=format&fit=crop&q=80&w=400"
+                            alt="Aceite para barba"></div>
+                    <h4>Aceites de Barba</h4>
+                    <p>Hidratación profunda con aroma a leña.</p>
+                    <a href="#contacto" class="btn btn-outline">Consultar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. LISTA SERVICIOS (MENÚ) -->
+    <section class="section-padding bg-darker">
+        <div class="container prices-container">
+            <h2 class="fade-up">Menú de <span>Servicios</span></h2>
+
+            <div class="price-item fade-up">
+                <div class="price-info">
+                    <h4>Corte Clásico / Fade</h4>
+                    <p>Incluye lavado, asesoramiento y peinado final.</p>
+                </div>
+                <div class="price-value">--</div> <!-- Cambiar precios reales -->
+            </div>
+
+            <div class="price-item price-highlight fade-up" style="transition-delay: 0.1s;">
+                <div class="price-info">
+                    <h4>Corte + Arreglo de Barba</h4>
+                    <p>El servicio completo. Corte a elección, ritual de toalla y perfilado.</p>
+                </div>
+                <div class="price-value" style="color:#000;">--</div>
+            </div>
+
+            <div class="price-item fade-up" style="transition-delay: 0.2s;">
+                <div class="price-info">
+                    <h4>Arreglo de Barba Premium</h4>
+                    <p>Ritual de toalla caliente, aromaterapia y productos exclusivos.</p>
+                </div>
+                <div class="price-value">--</div>
+            </div>
+
+            <div class="price-item fade-up" style="transition-delay: 0.3s;">
+                <div class="price-info">
+                    <h4>Tratamientos Capilares</h4>
+                    <p>Peeling, hidratación profunda y terapias anti-caída.</p>
+                </div>
+                <div class="price-value">Consultar</div>
+            </div>
+
+            <div class="text-center fade-up" style="margin-top: 40px;">
+                <a href="#contacto" class="btn btn-gold">Agendar Cita Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. POR QUÉ ELEGIRNOS -->
+    <section class="section-padding bg-lighter gold-border-top">
+        <div class="container">
+            <h2 class="fade-up">Por Qué <span>Elegirnos</span></h2>
+            <div class="features-grid">
+                <div class="feature fade-up">
+                    <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                    <h4>Estilo Premium</h4>
+                    <p>Atención al detalle inigualable.</p>
+                </div>
+                <div class="feature fade-up" style="transition-delay: 0.1s;">
+                    <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                    <h4>Atención Personalizada</h4>
+                    <p>Te asesoramos según tus facciones.</p>
+                </div>
+                <div class="feature fade-up" style="transition-delay: 0.2s;">
+                    <div class="feature-icon"><i class="fas fa-cut"></i></div>
+                    <h4>Técnicas Modernas</h4>
+                    <p>Dominios del fade y texturas.</p>
+                </div>
+                <div class="feature fade-up" style="transition-delay: 0.3s;">
+                    <div class="feature-icon"><i class="fas fa-glass-martini-alt"></i></div>
+                    <h4>Ambiente Exclusivo</h4>
+                    <p>Relájate, tómate algo y disfruta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. TESTIMONIOS -->
+    <section class="section-padding testimonials bg-darker">
+        <div class="container">
+            <h2 class="fade-up">Lo que dicen <span>nuestros clientes</span></h2>
+            <div class="test-grid">
+                <div class="test-card zoom-in">
+                    <div class="test-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="test-text">"La mejor barbería en la que he estado. El trato es de lujo y el corte superó
+                        mis expectativas. El servicio de barba con toalla caliente es brutal."</p>
+                    <h5 class="test-author">- Alejandro M.</h5>
+                </div>
+                <div class="test-card zoom-in" style="transition-delay: 0.1s;">
+                    <div class="test-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="test-text">"Puntualidad, elegancia y un resultado espectacular. Llevaba tiempo buscando un
+                        peluquero que supiera trabajar mi tipo de cabello. Recomendado al 100%."</p>
+                    <h5 class="test-author">- Roberto V.</h5>
+                </div>
+                <div class="test-card zoom-in" style="transition-delay: 0.2s;">
+                    <div class="test-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="test-text">"No es solo un corte, es una experiencia. El ambiente es premium y la música
+                        acompaña perfectamente. Ya tengo mi sitio de confianza."</p>
+                    <h5 class="test-author">- Carlos T.</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10 & 11. UBICACIÓN Y CONTACTO -->
+    <section class="contact-section gold-border-top" id="contacto">
+        <h2 class="fade-up" style="margin-top: 80px; margin-bottom: 20px;">Reserva tu <span>Cita Hoy</span></h2>
+        <p class="text-center fade-up" style="max-width: 600px; margin: 0 auto;">Visítanos en nuestra ubicación
+            exclusiva o escríbenos directamente por WhatsApp para reservar tu espacio.</p>
+
+        <div class="contact-wrapper">
+            <!-- 10. MAPA / UBICACIÓN -->
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.123456789!2d-3.7037902!3d40.4167754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDI1JzAwLjQiTiAzwrA0MicyMS42Ilc!5e0!3m2!1ses!2ses!4v1620000000000!5m2!1ses!2ses"
+                    allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <!-- 11. CONTACTO / FORMULARIO -->
+            <div class="contact-form-area bg-darker">
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><!-- COMPLETAR: dirección exacta --></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <span><!-- COMPLETAR: WhatsApp --></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="far fa-clock"></i>
+                        <span>Lunes a Sábado: 10:00 – 20:00</span>
+                    </div>
+                </div>
+
+                <form action="#" method="POST" id="bookingForm">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Tu Nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-control" placeholder="Tu Teléfono" required>
+                    </div>
+                    <div class="form-group">
+                        <select class="form-control" style="color: #fff; background: rgba(0,0,0,0.5);">
+                            <option value="">Servicio Deseado</option>
+                            <option value="Corte">Corte Clásico/Fade</option>
+                            <option value="CorteBarba">Corte + Arreglo de Barba</option>
+                            <option value="Barba">Arreglo de Barba</option>
+                            <option value="Otro">Otro Tratamiento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control"
+                            placeholder="Comentarios o preferencia de fecha/hora..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%; border-radius: 2px;">Enviar Solicitud
+                        <i class="fas fa-paper-plane" style="margin-left:8px;"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="footer-logo">Golden City Studio</a>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Golden City Studio. Todos los derechos reservados. | Diseñado con estilo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <!-- COMPLETAR: rellenar enlace WA con el número real -->
+    <a href="https://wa.me/34000000000" target="_blank" class="wa-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // 2. Sticky Header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Scroll Animations (Intersection Observer)
+        const observeElements = document.querySelectorAll('.fade-up, .zoom-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Opcionalmente podemos dejar de observar si queremos que la animación solo ocurra una vez
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        observeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
